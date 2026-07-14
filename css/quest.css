@@ -1,0 +1,146 @@
+/* ========================= */
+/* КВЕСТ */
+/* ========================= */
+
+#quest{
+    display:none;
+    text-align:center;
+}
+
+#quest.unlocked{
+    display:flex;
+}
+
+.questBox{
+    max-width:640px;
+}
+
+#quest h2{
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(30px,6vw,44px);
+    color:#ffe08c;
+    margin-bottom:18px;
+}
+
+.quest-intro{
+    color:#ddd;
+    line-height:1.7;
+    font-size:clamp(15px,3vw,17px);
+    margin-bottom:36px;
+}
+
+.quest-stop{
+    display:none;
+}
+
+.quest-stop.active{
+    display:block;
+    animation:questIn .7s ease;
+}
+
+@keyframes questIn{
+    from{ opacity:0; transform:translateY(30px); }
+    to{ opacity:1; transform:none; }
+}
+
+.quest-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ffe08a,#c98f1c);
+    color:#111;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.quest-stop img,
+.quest-placeholder{
+    display:block;
+    width:100%;
+    max-width:360px;
+    margin:0 auto 22px;
+    border-radius:18px;
+}
+
+.quest-stop img{
+    max-height:420px;
+    object-fit:cover;
+    box-shadow:0 15px 45px rgba(0,0,0,.45);
+}
+
+.quest-placeholder{
+    padding:50px 20px;
+    background:rgba(255,255,255,.04);
+    border:1px dashed rgba(255,220,140,.4);
+    color:#ffe08c;
+    font-size:15px;
+    line-height:1.8;
+}
+
+.quest-placeholder small{
+    color:#c9b28a;
+    font-size:12px;
+}
+
+.quest-clue{
+    font-size:clamp(16px,3.4vw,19px);
+    line-height:1.7;
+    color:#f5f5f5;
+    font-style:italic;
+    margin-bottom:26px;
+    max-width:480px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.quest-next{
+    padding:16px 44px;
+    border:none;
+    border-radius:999px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    color:#111;
+    background:linear-gradient(135deg,#ffe08a,#c98f1c);
+    transition:.3s;
+}
+
+.quest-next:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 30px rgba(255,220,80,.5);
+}
+
+.quest-done{
+    display:none;
+}
+
+.quest-done.show{
+    display:block;
+    animation:questIn 1s ease;
+}
+
+.quest-done p{
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(24px,5vw,34px);
+    color:#ffe08c;
+    line-height:1.6;
+}
+
+.quest-heart{
+    position:fixed;
+    top:100%;
+    color:#ff5d8f;
+    pointer-events:none;
+    z-index:9998;
+    animation-name:questHeartRise;
+    animation-timing-function:ease-out;
+    animation-fill-mode:forwards;
+}
+
+@keyframes questHeartRise{
+    0%{ transform:translateY(0) scale(.6); opacity:1; }
+    100%{ transform:translateY(-100vh) translateX(var(--qx,0px)) scale(1.2); opacity:0; }
+}

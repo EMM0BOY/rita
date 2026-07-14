@@ -1,0 +1,270 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:#050505;
+
+    color:white;
+
+    font-family:"Montserrat",sans-serif;
+
+    overflow-x:hidden;
+
+}
+
+/* ========================= */
+/* Кнопка звука */
+/* ========================= */
+
+#soundBtn{
+
+    position:fixed;
+
+    top:18px;
+
+    right:18px;
+
+    z-index:9997;
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,224,140,.35);
+
+    background:rgba(255,255,255,.06);
+
+    backdrop-filter:blur(6px);
+
+    color:#ffe08c;
+
+    font-size:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#soundBtn:hover{
+
+    background:rgba(255,224,140,.15);
+
+}
+
+/* ========================= */
+/* Canvas */
+/* ========================= */
+
+#particles{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    z-index:-2;
+
+}
+
+/* ========================= */
+/* Затемнение */
+/* ========================= */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at top,#2b1d00 0%,#080808 35%,#000 100%);
+
+    z-index:-1;
+
+}
+
+/* ========================= */
+/* Все секции */
+/* ========================= */
+
+section{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:80px;
+
+    opacity:0;
+
+    transform:translateY(80px);
+
+    transition:opacity 1.2s ease, transform 1.2s ease;
+
+}
+
+#intro{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+section.show{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+/* ========================= */
+
+.glass{
+
+    width:min(900px,90vw);
+
+    padding:60px;
+
+    border-radius:35px;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,220,130,.2);
+
+    box-shadow:
+
+    0 0 60px rgba(255,200,80,.08);
+
+}
+
+@media(max-width:600px){
+
+    .glass{
+
+        padding:34px 26px;
+
+    }
+
+}
+/* ========================= */
+/* Золотое свечение курсора */
+/* ========================= */
+
+#cursorGlow{
+
+    position:fixed;
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    background:radial-gradient(circle,
+    rgba(255,215,120,.22) 0%,
+    rgba(255,215,120,.08) 45%,
+    transparent 75%);
+
+    transform:translate(-50%,-50%);
+
+    filter:blur(35px);
+
+    z-index:-1;
+
+    transition:
+        left .08s linear,
+        top .08s linear;
+
+}
+
+/* ========================= */
+/* PASSWORD SCREEN */
+/* ========================= */
+
+.password-screen{
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    background: rgba(5,5,5,0.98);
+}
+
+.password-box{
+    max-width: 420px;
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.password-screen input:focus{
+    outline: none;
+    border-color: #ffe08c;
+    box-shadow: 0 0 20px rgba(255,224,140,.3);
+}
+
+/* ========================= */
+/* КОРОТКИЙ ТАЙМЕР (бейдж) */
+/* ========================= */
+
+#timerSection{
+    flex-direction:column;
+    text-align:center;
+}
+
+#timerSection h2{
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(32px,6vw,48px);
+    font-weight:400;
+    letter-spacing:1px;
+    color:#ffe08c;
+    margin-bottom:28px;
+}
+
+#timer{
+    display:inline-block;
+    padding:24px 50px;
+    border-radius:999px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,220,130,.3);
+    box-shadow:0 12px 40px rgba(0,0,0,.35), 0 0 40px rgba(255,190,80,.12);
+    font-family:"Montserrat",sans-serif;
+    font-size:clamp(24px,5vw,36px);
+    font-weight:600;
+    letter-spacing:1px;
+    color:#ffe08c;
+}

@@ -1,0 +1,154 @@
+/* ========================================================== */
+/* ФИНАЛЬНАЯ СЦЕНА: РОЗА И ЗАТЕМНЕНИЕ */
+/* Экран становится почти пустым — только роза и слова. */
+/* ========================================================== */
+
+#finalScene {
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 42%, #100a06 0%, #030201 60%, #000000 100%);
+    overflow: hidden;
+}
+
+.finale-stage {
+    position: relative;
+    width: min(640px, 90vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 36px;
+    z-index: 2;
+}
+
+/* тёплое сияние за розой */
+.finale-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(560px, 90vw);
+    height: min(560px, 90vw);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 150, 100, 0.20) 0%, rgba(255, 110, 80, 0) 68%);
+    opacity: 0;
+    transition: opacity 2.6s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#finalScene.active .finale-glow {
+    opacity: 1;
+}
+
+/* сама роза */
+.finale-rose {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(60px, 11vw, 112px);
+    line-height: 1;
+    opacity: 0;
+    transform: scale(0.82) translateY(18px);
+    filter: drop-shadow(0 0 0 rgba(255, 130, 90, 0));
+    transition: opacity 2s ease, transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.finale-rose.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    animation: roseGlowPulse 4.8s ease-in-out infinite 2s;
+}
+
+@keyframes roseGlowPulse {
+    0%, 100% { filter: drop-shadow(0 0 16px rgba(255, 140, 90, 0.32)); }
+    50% { filter: drop-shadow(0 0 32px rgba(255, 175, 115, 0.55)); }
+}
+
+/* текстовый блок — обе строки занимают одно и то же место,
+   чтобы переход между ними был кросс-фейдом без скачка макета */
+.finale-text-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.finale-line {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 400;
+    font-style: italic;
+    color: #f4e7d3;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 1.8s ease, transform 1.8s ease;
+    text-shadow: 0 2px 26px rgba(255, 190, 120, 0.2);
+}
+
+.finale-line-1 {
+    font-size: clamp(19px, 3.2vw, 27px);
+}
+
+.finale-line-2 {
+    font-size: clamp(28px, 4.6vw, 42px);
+    letter-spacing: 1.5px;
+}
+
+.finale-line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.finale-heart {
+    display: inline-block;
+    animation: heartbeatSoft 1.8s ease-in-out infinite;
+}
+
+@keyframes heartbeatSoft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.14); }
+}
+
+/* лепестки — только в этот финальный момент */
+.finale-petals {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.finale-petal {
+    position: absolute;
+    top: -40px;
+    font-size: 19px;
+    opacity: 0;
+    animation: finalePetalFall linear forwards;
+}
+
+@keyframes finalePetalFall {
+    0% { opacity: 0; transform: translateY(0) translateX(0) rotate(0deg); }
+    8% { opacity: 0.9; }
+    85% { opacity: 0.65; }
+    100% { opacity: 0; transform: translateY(112vh) translateX(var(--drift, 40px)) rotate(230deg); }
+}
+
+@media (max-width: 700px) {
+    .finale-stage { gap: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .finale-rose.show { animation: none; }
+    .finale-heart { animation: none; }
+    .finale-petal { display: none; }
+}

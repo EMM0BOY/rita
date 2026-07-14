@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️ Для Риты ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/wheel.css">
+<link rel="stylesheet" href="css/quest.css">
+<link rel="stylesheet" href="css/final.css">
+<link rel="stylesheet" href="css/finale.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="overlay"></div>
+
+<button id="soundBtn" title="Звук">♪</button>
+
+<!-- ================= PASSWORD SCREEN ================= -->
+<section id="passwordScreen" class="password-screen">
+    <div class="glass password-box">
+        <h1 style="color:#ffe08c; font-family:'Cormorant Garamond',serif; margin-bottom:30px;">❤️ Для Риты ❤️</h1>
+        <p style="margin-bottom:40px; color:#ddd; font-size:18px;">Введи код, чтобы открыть наше путешествие</p>
+        <input type="password" id="passwordInput" placeholder="Введите пароль" style="width:100%; max-width:320px; padding:18px 24px; border-radius:999px; border:1px solid rgba(255,224,140,.4); background:rgba(255,255,255,.05); color:white; font-size:18px; text-align:center; margin-bottom:20px;">
+        <button id="passwordBtn" style="padding:16px 60px; border:none; border-radius:999px; font-size:18px; font-weight:600; cursor:pointer; color:#111; background:linear-gradient(135deg,#ffe08a,#c98f1c);">Открыть</button>
+        <p id="passwordError" style="color:#ff6b6b; margin-top:15px; display:none;">Неверный код 💔 Попробуй ещё раз</p>
+    </div>
+</section>
+
+<!-- ================= INTRO ================= -->
+
+<section id="intro" style="display:none;">
+
+<div class="glass">
+
+<p class="smallTitle">
+
+Для самого дорогого человека
+
+</p>
+
+<h1>
+
+Рита ❤️
+
+</h1>
+
+<p class="subtitle">
+
+Иногда человек приходит в жизнь неожиданно...
+
+и меняет её навсегда.
+
+</p>
+
+<button id="startBtn">
+
+Начать путешествие
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= STORY ================= -->
+
+<section id="story">
+
+<div class="storyBox">
+
+<h2>
+
+Привет, Риточка...
+
+</h2>
+
+<p id="typing"></p>
+
+<div id="storyMap" class="story-map">
+
+    <p class="story-map-label">Вот здесь всё началось</p>
+
+    <div class="story-map-frame">
+        <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=73.337476%2C55.004561%2C73.349476%2C55.010561&layer=mapnik&marker=55.007561%2C73.343476"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+
+    <a class="story-map-link" href="https://2gis.ru/omsk/geo/282162171478060/73.343476%2C55.007561?m=73.343768%2C55.007162%2F17.91" target="_blank" rel="noopener">
+        Открыть в 2ГИС →
+    </a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= TIMER ================= -->
+
+<section id="timerSection">
+
+<h2>
+
+Мы вместе уже
+
+</h2>
+<div id="timer">
+
+0 дней
+
+</div>
+
+</section>
+
+<!-- ================= GALLERY ================= -->
+
+<section id="gallery">
+
+<h2>
+
+Наша история ❤️
+
+</h2>
+
+<div class="photo-book">
+
+    <div class="book-intro-veil" id="bookIntroVeil">
+        <p class="book-intro-veil-line" data-line="1">Для самой дорогой девушки...</p>
+        <p class="book-intro-veil-line" data-line="2">Каждая страница хранит частичку наших воспоминаний.</p>
+    </div>
+
+    <div class="book-motes" id="bookMotes"></div>
+
+    <div class="book-shell">
+
+        <div class="book-cover">
+            <p class="cover-label">Для Риты ❤️</p>
+            <h3 class="cover-title">Дима & Рита</h3>
+            <p class="cover-subtitle">2025 — ∞</p>
+        </div>
+
+        <div class="book-spread">
+
+            <div class="book-pages">
+
+                <article class="book-page" data-page="1">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo1.jpg" alt="Ты невероятно красивая ❤️">
+                        <figcaption>Ты невероятно красивая ❤️</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">1</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="2">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo.jpg" alt="Цветы">
+                        <figcaption>🌸 Помню, как ты попросила подарить тебе цветы. ❤️</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">2</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="3">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo2.jpg" alt="Каждый момент особенный">
+                        <figcaption>Каждый момент рядом с тобой особенный.</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">3</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="4">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo3.jpg" alt="Спасибо за улыбку">
+                        <figcaption>Спасибо за твою улыбку.</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">4</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="5">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo4.jpg" alt="Мне нравится смотреть на тебя">
+                        <figcaption>Мне очень нравится смотреть на тебя.</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">5</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="6">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo5.jpg" alt="Ты лучшее">
+                        <figcaption>Ты лучшее, что случалось в моей жизни.</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">6</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="7">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo6.jpg" alt="Я люблю тебя ❤️">
+                        <figcaption>Я люблю тебя ❤️</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">7</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="8">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo7.jpg" alt="Спасибо, что ты рядом">
+                        <figcaption>Спасибо, что ты рядом.</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">8</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="9">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo8.jpg" alt="Каждый день лучше">
+                        <figcaption>Каждый день с тобой становится лучше.</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">9</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="10">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo9.jpg" alt="Я ценю каждое мгновение">
+                        <figcaption>Я очень ценю каждое мгновение вместе.</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">10</span>
+                    </div>
+                </article>
+
+                <article class="book-page" data-page="11">
+                    <figure class="photo-frame">
+                        <img loading="lazy" src="images/photo10.jpg" alt="Начало нашей истории">
+                        <figcaption>И это только начало нашей истории ❤️</figcaption>
+                    </figure>
+                    <div class="page-meta">
+                        <span class="page-number">11</span>
+                    </div>
+                </article>
+
+                <article class="book-page final-page" data-page="12">
+                    <div class="final-message">
+                        <p>Наша история...</p>
+                        <p>только начинается.</p>
+                        <p class="heart">❤️</p>
+                    </div>
+
+                    <div class="book-envelope" id="bookEnvelope" role="button" tabindex="0" aria-label="Открыть письмо">
+                        <div class="envelope-body">
+                            <div class="envelope-flap"></div>
+                            <div class="envelope-heart">💌</div>
+                        </div>
+                        <p class="envelope-hint">Нажми, чтобы открыть письмо</p>
+                    </div>
+
+                    <div class="page-meta">
+                        <span class="page-number">12</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= ПИСЬМО ================= -->
+    <div class="book-letter" id="bookLetter">
+        <div class="book-letter-petals" id="letterPetals"></div>
+        <div class="book-letter-paper">
+            <button class="book-letter-close" id="bookLetterClose" type="button" aria-label="Закрыть письмо">✕</button>
+            <p class="book-letter-kicker">Для Риты</p>
+            <div class="book-letter-text" id="bookLetterText">Рита,
+
+вот и последняя страница нашей книги. Только это не конец — это то место, где я наконец говорю всё словами, без фотографий.
+
+Спасибо за каждое обычное утро, которое стало особенным просто потому, что рядом была ты.
+Спасибо, что ты — настоящая. С тобой мне не нужно быть кем-то другим.
+
+Эта книга закрывается. Но мы — нет.
+
+Люблю тебя.
+Твой Дима ❤️</div>
+        </div>
+    </div>
+
+    <div class="book-controls">
+        <button id="bookPrev" class="book-button" type="button">← Назад</button>
+        <div class="book-progress" id="bookProgress" aria-hidden="true"></div>
+        <button id="bookNext" class="book-button" type="button">Дальше →</button>
+    </div>
+
+    <div class="book-finale" id="bookFinale">
+        <p class="book-finale-text">Спасибо, что ты есть в моей жизни ❤️</p>
+        <button class="book-finale-replay" id="bookFinaleReplay" type="button">Посмотреть ещё раз</button>
+    </div>
+
+    </div>
+
+</section>
+
+<!-- ================= WHEEL ================= -->
+
+<section id="wheel">
+
+    <div class="wheelBox">
+
+        <h2>Колесо желаний</h2>
+        <p class="wheel-sub">Крути три раза. На третий раз колесо знает кое-что особенное...</p>
+
+        <div class="wheel-wrap">
+            <div class="wheel-pointer"></div>
+            <svg id="wheelSvg" viewBox="0 0 300 300" width="300" height="300">
+                <path d="M150,150 L150.00,5.00 A145,145 0 0,1 263.37,59.59 Z" fill="#5c3a12" stroke="#1a0f05" stroke-width="2" data-index="0"/>
+                <path d="M150,150 L263.37,59.59 A145,145 0 0,1 291.36,182.27 Z" fill="#6e4517" stroke="#1a0f05" stroke-width="2" data-index="1"/>
+                <path d="M150,150 L291.36,182.27 A145,145 0 0,1 212.91,280.64 Z" fill="#80511c" stroke="#1a0f05" stroke-width="2" data-index="2"/>
+                <path d="M150,150 L212.91,280.64 A145,145 0 0,1 87.09,280.64 Z" fill="#925c21" stroke="#1a0f05" stroke-width="2" data-index="3"/>
+                <path d="M150,150 L87.09,280.64 A145,145 0 0,1 8.64,182.27 Z" fill="#a46726" stroke="#1a0f05" stroke-width="2" data-index="4"/>
+                <path d="M150,150 L8.64,182.27 A145,145 0 0,1 36.63,59.59 Z" fill="#b6722b" stroke="#1a0f05" stroke-width="2" data-index="5"/>
+                <path d="M150,150 L36.63,59.59 A145,145 0 0,1 150.00,5.00 Z" fill="#c0392b" stroke="#1a0f05" stroke-width="2" class="seg-secret" data-index="6"/>
+
+                <text transform="translate(150,150) rotate(-64.29) translate(95,0) rotate(90)" text-anchor="middle" font-size="13" font-family="Montserrat, sans-serif" fill="#fff4de" font-weight="600"><tspan x="0" dy="-6">100</tspan><tspan x="0" dy="16">поцелуев</tspan></text>
+                <text transform="translate(150,150) rotate(-12.86) translate(95,0) rotate(90)" text-anchor="middle" font-size="13" font-family="Montserrat, sans-serif" fill="#fff4de" font-weight="600"><tspan x="0" dy="-6">Крепкие</tspan><tspan x="0" dy="16">объятия</tspan></text>
+                <text transform="translate(150,150) rotate(38.57) translate(95,0) rotate(90)" text-anchor="middle" font-size="13" font-family="Montserrat, sans-serif" fill="#fff4de" font-weight="600"><tspan x="0" dy="-6">Любовное</tspan><tspan x="0" dy="16">письмо</tspan></text>
+                <text transform="translate(150,150) rotate(90.00) translate(95,0) rotate(90)" text-anchor="middle" font-size="13" font-family="Montserrat, sans-serif" fill="#fff4de" font-weight="600"><tspan x="0" dy="-6">Массаж</tspan><tspan x="0" dy="16">от Димы</tspan></text>
+                <text transform="translate(150,150) rotate(141.43) translate(95,0) rotate(90)" text-anchor="middle" font-size="13" font-family="Montserrat, sans-serif" fill="#fff4de" font-weight="600"><tspan x="0" dy="-6">Прогулка</tspan><tspan x="0" dy="16">вдвоём</tspan></text>
+                <text transform="translate(150,150) rotate(192.86) translate(95,0) rotate(90)" text-anchor="middle" font-size="13" font-family="Montserrat, sans-serif" fill="#fff4de" font-weight="600"><tspan x="0" dy="-6">Исполнение</tspan><tspan x="0" dy="16">желания</tspan></text>
+                <text transform="translate(150,150) rotate(244.29) translate(95,0) rotate(90)" text-anchor="middle" font-size="13" font-family="Montserrat, sans-serif" fill="#fff4de" font-weight="600"><tspan x="0" dy="-6">Секретный</tspan><tspan x="0" dy="16">подарок</tspan></text>
+            </svg>
+        </div>
+
+        <button id="spinBtn">Крутить колесо</button>
+        <p class="spins-left">Осталось круток: <span id="spinsLeft">3</span></p>
+        <button id="spinAgainBtn" class="wheel-again-btn" type="button" hidden>Крутить ещё раз ✨</button>
+
+    </div>
+
+    <div id="wheelModal" class="wheel-modal">
+        <div class="wheel-modal-box">
+            <div id="modalIcon" class="modal-icon"></div>
+            <h3 id="modalTitle"></h3>
+            <p id="modalText"></p>
+            <button id="modalBtn">Ура!</button>
+        </div>
+    </div>
+
+</section>
+
+<!-- ================= QUEST ================= -->
+
+<section id="quest">
+
+    <div class="glass questBox">
+
+        <h2>Квест начинается ❤️</h2>
+        <p class="quest-intro">Настоящий подарок ждёт тебя в реальной жизни. Три места — три подсказки. Смотри на фото и иди туда, куда оно указывает.</p>
+
+        <div class="quest-stop active" data-stop="1">
+            <span class="quest-num">1</span>
+            <img src="images/quest1.jpg" alt="Подсказка 1" onerror="this.outerHTML='<div class=\'quest-placeholder\'>📷<br>Добавь сюда фото<br><small>images/quest1.jpg</small></div>'">
+            <p class="quest-clue">Подсказка №1 — впиши сюда, куда ей нужно заглянуть.</p>
+            <button class="quest-next">Нашла! Дальше →</button>
+        </div>
+
+        <div class="quest-stop" data-stop="2">
+            <span class="quest-num">2</span>
+            <img src="images/quest2.jpg" alt="Подсказка 2" onerror="this.outerHTML='<div class=\'quest-placeholder\'>📷<br>Добавь сюда фото<br><small>images/quest2.jpg</small></div>'">
+            <p class="quest-clue">Подсказка №2 — впиши сюда, куда ей нужно заглянуть.</p>
+            <button class="quest-next">Нашла! Дальше →</button>
+        </div>
+
+        <div class="quest-stop" data-stop="3">
+            <span class="quest-num">3</span>
+            <img src="images/quest3.jpg" alt="Подсказка 3" onerror="this.outerHTML='<div class=\'quest-placeholder\'>📷<br>Добавь сюда фото<br><small>images/quest3.jpg</small></div>'">
+            <p class="quest-clue">Подсказка №3 — впиши сюда, где именно спрятан подарок.</p>
+            <button class="quest-next" data-final="true">Я нашла подарок! 🎁</button>
+        </div>
+
+        <div class="quest-done">
+            <p>Он уже ждёт тебя. Иди возьми его. ❤️</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FINAL ================= -->
+
+<section id="love">
+
+    <div class="glass finalBox">
+
+        <h2 id="loveTitle">
+            Риточка...
+        </h2>
+
+        <div id="loveText"></div>
+
+        <div id="signaturePhoto">
+            <img src="images/dima.jpg" alt="Дима">
+            <p>Твой Дима</p>
+        </div>
+
+        <div id="counterBlock">
+
+            <h3>Мы вместе уже</h3>
+
+            <div id="relationshipTimer"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FINAL SCENE ================= -->
+<section id="finalScene">
+    <div class="finale-stage">
+        <div class="finale-petals" id="finalePetals"></div>
+        <div class="finale-glow"></div>
+        <div class="finale-rose" id="finaleRose">🌹</div>
+        <div class="finale-text-wrap">
+            <p class="finale-line finale-line-1" id="finaleLine1">Спасибо,<br>что однажды появилась<br>в моей жизни.</p>
+            <p class="finale-line finale-line-2" id="finaleLine2">Люблю тебя <span class="finale-heart">❤️</span></p>
+        </div>
+    </div>
+</section>
+
+<script src="js/particles.js"></script>
+<script src="js/music.js"></script>
+<script src="js/typing.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/presence.js"></script>
+<script src="js/wheel.js"></script>
+<script src="js/quest.js"></script>
+<script src="js/final.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

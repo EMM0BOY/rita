@@ -1,0 +1,278 @@
+/* ========================= */
+/* КОЛЕСО ЖЕЛАНИЙ */
+/* ========================= */
+
+#wheel{
+    flex-direction:column;
+    text-align:center;
+}
+
+.wheelBox{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+#wheel h2{
+    font-family:"Cormorant Garamond",serif;
+    font-size:clamp(32px,6vw,48px);
+    color:#ffe08c;
+    margin-bottom:14px;
+}
+
+.wheel-sub{
+    max-width:480px;
+    color:#ddd;
+    line-height:1.7;
+    margin-bottom:40px;
+    font-size:clamp(15px,3vw,18px);
+}
+
+.wheel-wrap{
+    position:relative;
+    width:min(300px,72vw);
+    margin:0 auto 40px;
+}
+
+.wheel-pointer{
+    position:absolute;
+    top:-6px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:16px solid transparent;
+    border-right:16px solid transparent;
+    border-top:26px solid #ffe08c;
+    filter:drop-shadow(0 0 10px rgba(255,224,140,.6));
+    z-index:5;
+}
+
+#wheelSvg{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:50%;
+    box-shadow:0 0 0 6px rgba(255,220,140,.15), 0 20px 60px rgba(0,0,0,.5);
+    transition:transform 4.6s cubic-bezier(.14,.63,.18,1);
+}
+
+.seg-secret{
+    animation:secretPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes secretPulse{
+    0%,100%{ filter:brightness(1); }
+    50%{ filter:brightness(1.35); }
+}
+
+#spinBtn{
+    padding:18px 56px;
+    border:none;
+    border-radius:999px;
+    font-size:clamp(16px,3.6vw,19px);
+    font-weight:600;
+    cursor:pointer;
+    color:#111;
+    background:linear-gradient(135deg,#ffe08a,#c98f1c);
+    transition:.35s;
+}
+
+#spinBtn:hover:not(:disabled){
+    transform:translateY(-4px);
+    box-shadow:0 0 40px rgba(255,220,80,.5);
+}
+
+#spinBtn:disabled{
+    opacity:.6;
+    cursor:default;
+    background:linear-gradient(135deg,#8a8071,#5c5648);
+    color:#eee;
+}
+
+.spins-left{
+    margin-top:18px;
+    color:#ffe08c;
+    font-size:15px;
+    letter-spacing:.05em;
+}
+
+/* ---- бонусная круть после трёх официальных ---- */
+
+.wheel-again-btn{
+    margin-top:16px;
+    padding:13px 38px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.03em;
+    cursor:pointer;
+    color:#ffe9bc;
+    background:transparent;
+    border:1px solid rgba(255,220,140,.45);
+    opacity:0;
+    transform:translateY(10px) scale(.96);
+    animation:wheelAgainReveal .7s cubic-bezier(.22,1,.36,1) .15s forwards, wheelAgainGlow 3s ease-in-out 1s infinite;
+    transition:background .3s ease, color .3s ease, transform .3s ease;
+}
+
+.wheel-again-btn[hidden]{
+    display:none;
+}
+
+.wheel-again-btn:hover:not(:disabled){
+    background:rgba(255,224,140,.12);
+    transform:translateY(-3px);
+}
+
+.wheel-again-btn:disabled{
+    opacity:.55;
+    cursor:default;
+    animation:none;
+}
+
+@keyframes wheelAgainReveal{
+    from{ opacity:0; transform:translateY(10px) scale(.96); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+}
+
+@keyframes wheelAgainGlow{
+    0%,100%{ box-shadow:0 0 0 rgba(255,210,130,0); }
+    50%{ box-shadow:0 0 22px rgba(255,210,130,.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wheel-again-btn{ animation:none; opacity:1; transform:none; }
+}
+
+/* ---- modal ---- */
+
+.wheel-modal{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(10px);
+    z-index:9999;
+    padding:20px;
+}
+
+.wheel-modal.show{
+    display:flex;
+}
+
+.wheel-modal-box{
+    width:min(480px,92vw);
+    max-height:80vh;
+    overflow-y:auto;
+    padding:44px 34px;
+    border-radius:28px;
+    text-align:center;
+    background:rgba(30,16,8,.92);
+    border:1px solid rgba(255,220,130,.3);
+    box-shadow:0 0 80px rgba(255,190,80,.25);
+    animation:modalIn .5s ease;
+}
+
+@keyframes modalIn{
+    from{ opacity:0; transform:scale(.85) translateY(20px); }
+    to{ opacity:1; transform:none; }
+}
+
+.modal-icon{
+    font-size:52px;
+    margin-bottom:16px;
+}
+
+.wheel-modal-box h3{
+    font-family:"Cormorant Garamond",serif;
+    font-size:30px;
+    color:#ffe08c;
+    margin-bottom:18px;
+}
+
+.wheel-modal-box p{
+    font-size:17px;
+    line-height:1.8;
+    color:#f2f2f2;
+    white-space:pre-line;
+    margin-bottom:26px;
+}
+
+#modalBtn{
+    padding:14px 40px;
+    border:none;
+    border-radius:999px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    color:#111;
+    background:linear-gradient(135deg,#ffe08a,#c98f1c);
+    transition:.3s;
+}
+
+#modalBtn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 30px rgba(255,220,80,.5);
+}
+
+/*==========================================================*/
+/* ПОЛИРОВКА КОЛЕСА */
+/*==========================================================*/
+
+/* лёгкий "заряд" перед стартом вращения */
+.wheel-wrap.charging #wheelSvg {
+    transform: scale(0.985);
+}
+
+/* тик пойнтера при пересечении каждого сектора */
+.wheel-wrap.tick .wheel-pointer {
+    animation: pointerTick 0.16s ease;
+}
+
+@keyframes pointerTick {
+    0% { transform: translateX(-50%) rotate(0deg); }
+    35% { transform: translateX(-50%) rotate(-9deg); }
+    100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+/* подсветка выигравшего сектора */
+.segment-win {
+    animation: segmentWinGlow 2.6s ease-out;
+}
+
+@keyframes segmentWinGlow {
+    0% { filter: brightness(1); }
+    12% { filter: brightness(1.7) saturate(1.3); }
+    100% { filter: brightness(1); }
+}
+
+/* тёплое сияние вокруг колеса после победы */
+.wheel-wrap.charging {
+    filter: none;
+}
+
+/* конфетти из центра колеса */
+.wheel-confetti {
+    position: absolute;
+    top: 46%;
+    font-size: 18px;
+    opacity: 0;
+    z-index: 8;
+    pointer-events: none;
+    animation: wheelConfettiBurst ease-out forwards;
+}
+
+@keyframes wheelConfettiBurst {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    12% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--drift, 40px), -130px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wheel-wrap.tick .wheel-pointer { animation: none; }
+    .segment-win { animation: none; }
+    .wheel-confetti { display: none; }
+}
