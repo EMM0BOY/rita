@@ -1,0 +1,194 @@
+/* =============================================== */
+/* ПЛЮШЕВЫЙ МЕДВЕЖОНОК СО СТЕКЛЯННЫМ СЕРДЦЕМ */
+/* =============================================== */
+
+.bear-counter{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+}
+
+.bear-scene{
+    position:relative;
+    width:min(360px, 78vw);
+    filter:drop-shadow(0 25px 45px rgba(0,0,0,.5));
+}
+
+.bear-svg{
+    display:block;
+    width:100%;
+    height:auto;
+    overflow:visible;
+}
+
+/* --- текст внутри сердца --- */
+
+.heart-number{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:700;
+    font-size:52px;
+    fill:#fff7ee;
+    paint-order:stroke;
+    stroke:rgba(120,10,35,.55);
+    stroke-width:2px;
+    letter-spacing:1px;
+}
+
+.heart-caption{
+    font-family:"Montserrat",sans-serif;
+    font-weight:600;
+    font-size:15px;
+    fill:#ffe9ee;
+    letter-spacing:.4px;
+}
+
+/* --- дыхание тела --- */
+
+.bear-breathe{
+    transform-origin:210px 400px;
+    animation:bearBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes bearBreathe{
+    0%,100%{ transform:scaleY(1) scaleX(1); }
+    50%{ transform:scaleY(1.018) scaleX(1.008); }
+}
+
+/* --- наклон головы --- */
+
+.bear-tilt{
+    transform-origin:210px 190px;
+    animation:bearTilt 7.5s ease-in-out infinite;
+}
+
+@keyframes bearTilt{
+    0%,100%{ transform:rotate(0deg); }
+    30%{ transform:rotate(-2.2deg); }
+    65%{ transform:rotate(1.6deg); }
+}
+
+/* --- движение лап --- */
+
+.bear-paw-left{
+    transform-origin:118px 300px;
+    animation:pawLeftSway 6.4s ease-in-out infinite;
+}
+
+.bear-paw-right{
+    transform-origin:302px 300px;
+    animation:pawRightSway 6.8s ease-in-out infinite;
+}
+
+.bear-paw-left-front{
+    transform-origin:152px 305px;
+    animation:pawFrontSway 5.4s ease-in-out infinite;
+}
+
+.bear-paw-right-front{
+    transform-origin:268px 305px;
+    animation:pawFrontSway 5.9s ease-in-out infinite reverse;
+}
+
+@keyframes pawLeftSway{
+    0%,100%{ transform:rotate(0deg); }
+    50%{ transform:rotate(-2.4deg); }
+}
+
+@keyframes pawRightSway{
+    0%,100%{ transform:rotate(0deg); }
+    50%{ transform:rotate(2.4deg); }
+}
+
+@keyframes pawFrontSway{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-2.6px); }
+}
+
+/* --- моргание --- */
+
+.eyelid{
+    transform-box:fill-box;
+    transform-origin:center;
+    transform:scaleY(.04);
+    transition:transform .085s ease-in-out;
+    pointer-events:none;
+}
+
+.eyelid.blink{
+    transform:scaleY(1);
+}
+
+/* --- зрачки (плавно следуют за курсором через JS) --- */
+
+.pupil-group{
+    transition:transform .02s linear;
+}
+
+/* --- пульс сердца --- */
+
+.heart-pulse{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:heartPulse 1.15s ease-in-out infinite;
+}
+
+@keyframes heartPulse{
+    0%{ transform:scale(1); }
+    14%{ transform:scale(1.07); }
+    28%{ transform:scale(0.99); }
+    42%{ transform:scale(1.045); }
+    60%{ transform:scale(1); }
+    100%{ transform:scale(1); }
+}
+
+/* --- маленькие сердечки внутри --- */
+
+.mini-heart{
+    opacity:0;
+    animation:miniHeartFloat 4.5s ease-in infinite;
+}
+
+.mh1{ animation-delay:0s; }
+.mh2{ animation-delay:1.1s; }
+.mh3{ animation-delay:2.2s; }
+.mh4{ animation-delay:3.1s; }
+
+@keyframes miniHeartFloat{
+    0%{ opacity:0; transform:translateY(0) scale(.5); }
+    12%{ opacity:.9; }
+    75%{ opacity:.5; }
+    100%{ opacity:0; transform:translateY(-70px) scale(.85); }
+}
+
+/* --- адаптивность --- */
+
+@media (max-width:600px){
+    .bear-scene{
+        width:min(240px, 70vw);
+    }
+    .heart-number{
+        font-size:44px;
+    }
+    .heart-caption{
+        font-size:12px;
+    }
+}
+
+/* --- уважение к пониженной анимации --- */
+
+@media (prefers-reduced-motion: reduce){
+    .bear-breathe,
+    .bear-tilt,
+    .bear-paw-left,
+    .bear-paw-right,
+    .bear-paw-left-front,
+    .bear-paw-right-front,
+    .heart-pulse,
+    .mini-heart{
+        animation:none !important;
+    }
+    .eyelid{
+        transition:none;
+    }
+}
